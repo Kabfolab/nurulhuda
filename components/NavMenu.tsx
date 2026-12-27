@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import { usePathname } from "next/navigation"
 
 const LINKS = [
   { key: "academy", label: "Academy", href: "/academy" },
@@ -9,8 +10,16 @@ const LINKS = [
   { key: "home", label: "Home", href: "/" },
 ]
 
-export default function NavMenu({ current }: { current: string }) {
+export default function NavMenu() {
   const [open, setOpen] = useState(false)
+  const pathname = usePathname()
+
+  const current =
+    pathname === "/" ? "home" :
+    pathname.startsWith("/academy") ? "academy" :
+    pathname.startsWith("/e-tahfiz") ? "etahfiz" :
+    pathname.startsWith("/foundation") ? "foundation" : ""
+
   const links = LINKS.filter(l => l.key !== current)
 
   return (
@@ -26,18 +35,11 @@ export default function NavMenu({ current }: { current: string }) {
       {open && (
         <div className="absolute right-0 top-14 w-52 bg-white rounded-2xl shadow-2xl border-t-4 border-yellow-400 p-2 z-50">
           {links.map(l => (
-            <a
-              key={l.key}
-              href={l.href}
-              className="block px-4 py-3 rounded-xl font-bold text-purple-950 hover:bg-purple-100"
-            >
+            <a key={l.key} href={l.href} className="block px-4 py-3 rounded-xl font-bold text-purple-950 hover:bg-purple-100">
               {l.label}
             </a>
           ))}
-          <a
-            href="/register"
-            className="block px-4 py-3 rounded-xl font-extrabold bg-yellow-400 text-purple-950 text-center mt-2"
-          >
+          <a href="/register" className="block px-4 py-3 rounded-xl font-extrabold bg-yellow-400 text-purple-950 text-center mt-2">
             Register
           </a>
         </div>
