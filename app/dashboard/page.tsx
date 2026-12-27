@@ -3,6 +3,16 @@ import { useEffect, useState } from "react"
 import { useRouter } from "next/navigation"
 import { createClient } from "@/lib/supabase/client"
 
+type Child = {
+  id: string
+  program: string
+  student_name: string
+  age: number
+  gender: string
+  recitation_level: string
+  created_at: string
+}
+
 export default function Dashboard(){
   const [room,setRoom]=useState("NoorulHudaa-Quran101")
   const [name,setName]=useState("")
@@ -11,6 +21,7 @@ export default function Dashboard(){
   const [meetLinkFemale,setMeetLinkFemale]=useState("")
   const [announcement,setAnnouncement]=useState("")
   const [nextClass,setNextClass]=useState("")
+  const [children,setChildren]=useState<Child[]>([])
   const [checking,setChecking]=useState(true)
   const router = useRouter()
   const supabase = createClient()
@@ -19,8 +30,9 @@ export default function Dashboard(){
     async function load(){
       const { data: { user } } = await supabase.auth.getUser()
       if (!user) { router.push("/login"); return }
-      setName(user.user_metadata?.full_name || "Student")
+      setName(user.user_metadata?.full_name || "Parent")
       setEmail(user.email || "")
+
       const { data } = await supabase.from("settings").select("key,value")
       if (data) {
         const s = Object.fromEntries(data.map(r => [r.key, r.value || ""]))
@@ -29,6 +41,13 @@ export default function Dashboard(){
         setAnnouncement(s.announcement || "")
         setNextClass(s.next_class || "")
       }
+
+      const { data: kids } = await supabase
+        .from("registrations")
+        .select("id,program,student_name,age,gender,recitation_level,created_at")
+        .eq("email", user.email)
+        .order("created_at", { ascending: true })
+      setChildren(kids || [])
       setChecking(false)
     }
     load()
@@ -61,6 +80,27 @@ export default function Dashboard(){
             {announcement}
           </div>
         )}
+
+        <div className="bg-white rounded-[20px] shadow p-6 mt-4">
+          <div className="flex items-center justify-between gap-3">
+            <h3 className="font-black text-[#1e1b4b]">My Children / Students</h3>
+            <a href="/register" className="text-xs font-black bg-[#facc15] text-[#5b21b6] px-3 py-2 rounded-lg">+ Add Child</a>
+          </div>
+          {children.length === 0 ? (
+            <p className="text-sm text-slate-600 mt-3">No registration found for this email yet. Register your child with this same email and they will appear here.</p>
+          ) : (
+            <div className="grid gap-3 sm:grid-cols-2 mt-4">
+              {children.map(c => (
+                <div key={c.id} className="bg-[#f5f3ff] border-2 border-[#ede9fe] rounded-[16px] p-4">
+                  <p className="font-black text-[#1e1b4b]">{c.student_name}</p>
+                  <p className="text-sm text-slate-600 mt-1">{c.program}</p>
+                  <p className="text-sm text-slate-600">Age {c.age} • {c.gender}</p>
+                  <p className="text-sm text-slate-600">{c.recitation_level}</p>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
 
         <div className="bg-white rounded-[20px] shadow p-6 mt-4">
           <p className="text-[13px] font-bold text-[#5b21b6]">NEXT CLASS</p>
