@@ -2,16 +2,22 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { usePathname } from "next/navigation";
 
 const links = [
   { href: "/academy", label: "Academy" },
   { href: "/e-tahfiz", label: "e-Tahfiz" },
   { href: "/foundation", label: "Foundation" },
+  { href: "/", label: "Home" },
   { href: "/gallery", label: "Gallery" },
 ];
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  const visibleLinks = links.filter((l) =>
+    l.href === "/" ? pathname !== "/" : !pathname.startsWith(l.href)
+  );
 
   return (
     <header className="bg-purple-950 text-white sticky top-0 z-50 shadow-lg">
@@ -21,7 +27,7 @@ export default function Navbar() {
         </Link>
 
         <div className="hidden md:flex items-center gap-5">
-          {links.map((l) => (
+          {visibleLinks.map((l) => (
             <Link key={l.href} href={l.href} className="text-sm font-medium hover:text-yellow-300 transition">
               {l.label}
             </Link>
@@ -45,7 +51,7 @@ export default function Navbar() {
 
       {open && (
         <div className="md:hidden border-t border-purple-800 px-4 py-4 flex flex-col gap-3">
-          {links.map((l) => (
+          {visibleLinks.map((l) => (
             <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="font-medium hover:text-yellow-300">
               {l.label}
             </Link>
