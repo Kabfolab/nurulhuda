@@ -42,7 +42,7 @@ export default function AcademyPage() {
           </h1>
           <p className="mt-5 text-purple-200 max-w-2xl mx-auto leading-relaxed">
             Nurturing righteous memorisers of the Noble Qur'an. Tarbiyah and
-            Tahfiz Program (Hybrid), classes begin September 1, 2026.
+            Tahfiz Program (Hybrid).
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-2 text-sm font-bold">
             <span className="bg-purple-800 text-yellow-300 px-4 py-1.5 rounded-full">Ages 10+</span>
