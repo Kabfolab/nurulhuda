@@ -69,7 +69,7 @@ export default function Dashboard(){
             <div>
               <h2 className="text-xl font-black">Assalamu alaikum, {name}</h2>
               <p className="text-sm opacity-80 mt-1">{email}</p>
-              <p className="text-sm opacity-80">Memorise The Qur'an. Live By It.</p>
+              <p className="text-sm opacity-80">We welcome your child/ward to memorise The Qur'an and Live By It.</p>
             </div>
             <button onClick={logout} className="bg-[#facc15] text-[#5b21b6] text-xs font-black px-3 py-2 rounded-lg">Log Out</button>
           </div>
