@@ -17,7 +17,7 @@ export default function Navbar() {
     <header className="bg-purple-950 text-white sticky top-0 z-50 shadow-lg">
       <nav className="max-w-6xl mx-auto flex items-center gap-5 px-4 py-3">
         <Link href="/" className="font-extrabold text-lg mr-auto tracking-wide">
-          Noorul<span className="text-yellow-400">-Huda</span>
+          Noorul<span className="text-yellow-400">-Hudaa</span>
         </Link>
 
         <div className="hidden md:flex items-center gap-5">
@@ -53,7 +53,10 @@ export default function Navbar() {
           <Link href="/register" onClick={() => setOpen(false)} className="bg-yellow-400 text-purple-950 px-4 py-2 rounded-full font-bold text-center">
             Register
           </Link>
-          <Link href="/login" onClick={() => setOpen(false)} className="border border-yellow-400 text-yellow-300 px-4 py-2 rounded-full font-semibold text-center">
+          <a href="https://wa.me/18156901547" target="_blank" rel="noopener noreferrer" className="border border-yellow-400 text-yellow-300 px-4 py-2 rounded-full font-semibold text-center">
+            Chat on WhatsApp
+          </a>
+          <Link href="/login" onClick={() => setOpen(false)} className="border border-purple-700 text-purple-200 px-4 py-2 rounded-full font-semibold text-center">
             Login
           </Link>
         </div>
