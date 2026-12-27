@@ -1,23 +1,63 @@
+"use client";
+
 import Link from "next/link";
+import { useState } from "react";
+
+const links = [
+  { href: "/academy", label: "Academy" },
+  { href: "/e-tahfiz", label: "e-Tahfiz" },
+  { href: "/foundation", label: "Foundation" },
+  { href: "/gallery", label: "Gallery" },
+];
 
 export default function Navbar() {
+  const [open, setOpen] = useState(false);
+
   return (
     <header className="bg-purple-950 text-white sticky top-0 z-50 shadow-lg">
-      <nav className="max-w-6xl mx-auto flex flex-wrap items-center gap-x-5 gap-y-2 px-4 py-3">
+      <nav className="max-w-6xl mx-auto flex items-center gap-5 px-4 py-3">
         <Link href="/" className="font-extrabold text-lg mr-auto tracking-wide">
           Noorul<span className="text-yellow-400">-Huda</span>
         </Link>
-        <Link href="/academy" className="text-sm font-medium hover:text-yellow-300 transition">Academy</Link>
-        <Link href="/e-tahfiz" className="text-sm font-medium hover:text-yellow-300 transition">e-Tahfiz</Link>
-        <Link href="/foundation" className="text-sm font-medium hover:text-yellow-300 transition">Foundation</Link>
-        <Link href="/gallery" className="text-sm font-medium hover:text-yellow-300 transition">Gallery</Link>
-        <Link href="/register" className="bg-yellow-400 text-purple-950 px-4 py-1.5 rounded-full text-sm font-bold hover:bg-yellow-300 transition">
-          Register
-        </Link>
-        <Link href="/login" className="border border-yellow-400 text-yellow-300 px-4 py-1.5 rounded-full text-sm font-semibold hover:bg-purple-900 transition">
-          Login
-        </Link>
+
+        <div className="hidden md:flex items-center gap-5">
+          {links.map((l) => (
+            <Link key={l.href} href={l.href} className="text-sm font-medium hover:text-yellow-300 transition">
+              {l.label}
+            </Link>
+          ))}
+          <Link href="/register" className="bg-yellow-400 text-purple-950 px-4 py-1.5 rounded-full text-sm font-bold hover:bg-yellow-300 transition">
+            Register
+          </Link>
+          <Link href="/login" className="border border-yellow-400 text-yellow-300 px-4 py-1.5 rounded-full text-sm font-semibold hover:bg-purple-900 transition">
+            Login
+          </Link>
+        </div>
+
+        <button
+          onClick={() => setOpen(!open)}
+          aria-label="Menu"
+          className="md:hidden text-yellow-400 text-2xl font-bold px-2"
+        >
+          {open ? "✕" : "☰"}
+        </button>
       </nav>
+
+      {open && (
+        <div className="md:hidden border-t border-purple-800 px-4 py-4 flex flex-col gap-3">
+          {links.map((l) => (
+            <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="font-medium hover:text-yellow-300">
+              {l.label}
+            </Link>
+          ))}
+          <Link href="/register" onClick={() => setOpen(false)} className="bg-yellow-400 text-purple-950 px-4 py-2 rounded-full font-bold text-center">
+            Register
+          </Link>
+          <Link href="/login" onClick={() => setOpen(false)} className="border border-yellow-400 text-yellow-300 px-4 py-2 rounded-full font-semibold text-center">
+            Login
+          </Link>
+        </div>
+      )}
     </header>
   );
 }
