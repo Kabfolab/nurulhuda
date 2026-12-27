@@ -27,7 +27,7 @@ export default function HomePage() {
       <section className="bg-purple-950 text-white">
         <div className="max-w-6xl mx-auto px-4 py-16 md:py-24 text-center">
           <p className="text-yellow-400 font-bold tracking-widest text-sm uppercase">
-            e-Tahfiz | Noorul-Hudaa Academy | Foundation
+            e-Tahfiz | Noorul-Hudaa Academy | Ummah Support Foundation
           </p>
           <h1 className="text-xl md:text-4xl font-extrabold mt-4 leading-tight">
             Memorise The Qur'an.
