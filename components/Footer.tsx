@@ -6,23 +6,22 @@ export default function Footer() {
       <div className="max-w-6xl mx-auto px-4 py-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <p className="font-extrabold text-white text-lg">
-            Noorul<span className="text-yellow-400">-Huda</span>
+            Noorul<span className="text-yellow-400">-Hudaa</span>
           </p>
           <p className="text-sm mt-2 leading-relaxed">
-            Academy, e-Tahfiz Program, and Ummah Support Foundation.
+            Memorise The Qur'an. Live By It. Academy, e-Tahfiz Program, and
+            Ummah Support Foundation.
           </p>
           <div className="flex gap-3 mt-4 text-sm font-bold">
+            <a href="https://wa.me/18156901547" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="w-9 h-9 grid place-items-center rounded-full bg-yellow-400 text-purple-950 hover:bg-yellow-300 transition">wa</a>
             <a href="#" aria-label="Facebook" className="w-9 h-9 grid place-items-center rounded-full bg-purple-800 text-yellow-300 hover:bg-yellow-400 hover:text-purple-950 transition">f</a>
-            <a href="#" aria-label="Instagram" className="w-9 h-9 grid place-items-center rounded-full bg-purple-800 text-yellow-300 hover:bg-yellow-400 hover:text-purple-950 transition">ig</a>
-            <a href="#" aria-label="YouTube" className="w-9 h-9 grid place-items-center rounded-full bg-purple-800 text-yellow-300 hover:bg-yellow-400 hover:text-purple-950 transition">yt</a>
-            <a href="#" aria-label="TikTok" className="w-9 h-9 grid place-items-center rounded-full bg-purple-800 text-yellow-300 hover:bg-yellow-400 hover:text-purple-950 transition">tt</a>
-            <a href="#" aria-label="X" className="w-9 h-9 grid place-items-center rounded-full bg-purple-800 text-yellow-300 hover:bg-yellow-400 hover:text-purple-950 transition">x</a>
+            <a href="#" aria-label="LinkedIn" className="w-9 h-9 grid place-items-center rounded-full bg-purple-800 text-yellow-300 hover:bg-yellow-400 hover:text-purple-950 transition">in</a>
           </div>
         </div>
 
         <div className="flex flex-col gap-2 text-sm">
           <p className="font-bold text-yellow-400 mb-1">Programs</p>
-          <Link href="/academy" className="hover:text-yellow-300">Noorul-Huda Academy</Link>
+          <Link href="/academy" className="hover:text-yellow-300">Noorul-Hudaa Academy</Link>
           <Link href="/e-tahfiz" className="hover:text-yellow-300">e-Tahfiz Program</Link>
           <Link href="/foundation" className="hover:text-yellow-300">Ummah Support Foundation</Link>
         </div>
@@ -36,22 +35,23 @@ export default function Footer() {
 
         <div className="flex flex-col gap-3 text-sm">
           <p className="font-bold text-yellow-400 mb-1">Contact Us</p>
+          <p className="leading-relaxed">
+            I.S. Adebayo Memorial Mosque, Ataoja Estate, Osogbo, Osun State
+          </p>
+          <a href="mailto:academynoorulhudaa@gmail.com" className="hover:text-yellow-300 break-all">
+            academynoorulhudaa@gmail.com
+          </a>
           <a href="tel:+2348105115986" className="hover:text-yellow-300">
             Call: +234 810 511 5986
           </a>
-          <a
-            href="https://wa.me/18156901547"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="bg-yellow-400 text-purple-950 font-bold px-4 py-2 rounded-full text-center hover:bg-yellow-300 transition"
-          >
+          <a href="https://wa.me/18156901547" target="_blank" rel="noopener noreferrer" className="bg-yellow-400 text-purple-950 font-bold px-4 py-2 rounded-full text-center hover:bg-yellow-300 transition">
             Chat on WhatsApp
           </a>
           <p className="text-purple-300">WhatsApp: +1 (815) 690-1547</p>
         </div>
       </div>
       <p className="text-center text-xs text-purple-400 pb-6 px-4">
-        Noorul-Huda Academy. All rights reserved.
+        Noorul-Hudaa Academy. Memorise The Qur'an. Live By It.
       </p>
     </footer>
   );
