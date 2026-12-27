@@ -2,8 +2,8 @@ import Link from "next/link";
 
 const programs = [
   {
-    title: "Noorul-Huda Academy",
-    text: "Tarbiyah and Tahfiz Program (Hybrid). Strong Qur'an memorization, character, and academic foundation for your child.",
+    title: "Noorul-Hudaa Academy",
+    text: "Tarbiyah and Tahfiz Program (Hybrid). Structured Qur'an memorisation, character development, ages 10+, Osogbo and online.",
     href: "/academy",
     button: "Explore Academy",
   },
@@ -27,15 +27,16 @@ export default function HomePage() {
       <section className="bg-purple-950 text-white">
         <div className="max-w-6xl mx-auto px-4 py-16 md:py-24 text-center">
           <p className="text-yellow-400 font-bold tracking-widest text-sm uppercase">
-            Academy | e-Tahfiz | Foundation
+            Noorul-Hudaa Academy | e-Tahfiz | Foundation
           </p>
           <h1 className="text-4xl md:text-6xl font-extrabold mt-4 leading-tight">
-            Raising a Generation of
-            <span className="text-yellow-400"> Qur'an and Character</span>
+            Memorise The Qur'an.
+            <span className="text-yellow-400"> Live By It.</span>
           </h1>
           <p className="mt-5 text-purple-200 max-w-2xl mx-auto leading-relaxed">
-            Noorul-Huda Academy, e-Tahfiz online program, and Noorul-Hudaa
-            Ummah Support Foundation, serving students and families worldwide.
+            Nurturing righteous memorisers of the Noble Qur'an. Noorul-Hudaa
+            Academy, e-Tahfiz online program, and Noorul-Hudaa Ummah Support
+            Foundation, serving students and families worldwide.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link href="/register" className="bg-yellow-400 text-purple-950 font-bold px-6 py-3 rounded-full hover:bg-yellow-300 transition">
@@ -44,6 +45,11 @@ export default function HomePage() {
             <a href="https://wa.me/18156901547" target="_blank" rel="noopener noreferrer" className="border-2 border-yellow-400 text-yellow-300 font-bold px-6 py-3 rounded-full hover:bg-purple-900 transition">
               Chat on WhatsApp
             </a>
+          </div>
+          <div className="mt-8 flex flex-wrap justify-center gap-2 text-sm font-bold">
+            <span className="bg-purple-800 text-yellow-300 px-4 py-1.5 rounded-full">Classes Begin Sept 1, 2026</span>
+            <span className="bg-purple-800 text-yellow-300 px-4 py-1.5 rounded-full">Ages 10+</span>
+            <span className="bg-purple-800 text-yellow-300 px-4 py-1.5 rounded-full">Online Option Available</span>
           </div>
         </div>
       </section>
@@ -67,11 +73,20 @@ export default function HomePage() {
 
       <section className="bg-purple-100">
         <div className="max-w-6xl mx-auto px-4 py-14 text-center">
-          <h2 className="text-3xl font-extrabold text-purple-950">Start Your Child's Tahfiz Journey Today</h2>
-          <p className="text-gray-700 mt-3">Hybrid at the Academy, or fully online with e-Tahfiz.</p>
-          <Link href="/register" className="inline-block mt-6 bg-purple-950 text-yellow-300 font-bold px-8 py-3 rounded-full hover:bg-purple-800 transition">
-            Register Now
-          </Link>
+          <h2 className="text-3xl font-extrabold text-purple-950">
+            Start Your Child's Tahfiz Journey Today
+          </h2>
+          <p className="text-gray-700 mt-3">
+            Hybrid at the Academy in Osogbo, or fully online with e-Tahfiz.
+          </p>
+          <div className="mt-6 flex flex-wrap justify-center gap-3">
+            <Link href="/register" className="bg-purple-950 text-yellow-300 font-bold px-8 py-3 rounded-full hover:bg-purple-800 transition">
+              Register Now
+            </Link>
+            <a href="https://wa.me/18156901547" target="_blank" rel="noopener noreferrer" className="bg-yellow-400 text-purple-950 font-bold px-8 py-3 rounded-full hover:bg-yellow-300 transition">
+              WhatsApp Us
+            </a>
+          </div>
         </div>
       </section>
     </div>
