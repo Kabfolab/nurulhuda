@@ -22,7 +22,7 @@ export default function ETahfizPage() {
       <section className="bg-purple-950 text-white">
         <div className="max-w-6xl mx-auto px-4 py-16 text-center">
           <p className="text-yellow-400 font-bold tracking-widest text-sm uppercase">e-Tahfiz Program</p>
-          <h1 className="text-4xl md:text-5xl font-extrabold mt-4 leading-tight">
+          <h1 className="text-xl md:text-4xl font-extrabold mt-4 leading-tight">
             Memorise The Qur'an <span className="text-yellow-400">Online</span>
           </h1>
           <p className="mt-5 text-purple-200 max-w-2xl mx-auto leading-relaxed">
