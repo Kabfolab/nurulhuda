@@ -12,11 +12,13 @@ export default function RegisterPage() {
     parentName: "",
     phone: "",
     email: "",
+    password: "",
     location: "",
     recitationLevel: "Can recite fluently",
     message: "",
   });
   const [status, setStatus] = useState<"idle" | "saving" | "success" | "error">("idle");
+  const [errorMsg, setErrorMsg] = useState("");
 
   function update(e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) {
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -25,7 +27,21 @@ export default function RegisterPage() {
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     setStatus("saving");
+    setErrorMsg("");
     const supabase = createClient();
+
+    const { error: authError } = await supabase.auth.signUp({
+      email: form.email.trim(),
+      password: form.password,
+      options: { data: { full_name: form.parentName } },
+    });
+
+    if (authError && !authError.message.toLowerCase().includes("already")) {
+      console.error(authError);
+      setErrorMsg(authError.message);
+      setStatus("error");
+      return;
+    }
 
     const { error } = await supabase.from("registrations").insert({
       program: form.program,
@@ -34,7 +50,7 @@ export default function RegisterPage() {
       gender: form.gender,
       parent_name: form.parentName,
       phone: form.phone,
-      email: form.email || null,
+      email: form.email.trim(),
       location: form.location,
       recitation_level: form.recitationLevel,
       message: form.message || null,
@@ -42,6 +58,7 @@ export default function RegisterPage() {
 
     if (error) {
       console.error(error);
+      setErrorMsg("Could not save registration. Please try again or WhatsApp us directly.");
       setStatus("error");
       return;
     }
@@ -85,6 +102,12 @@ export default function RegisterPage() {
               Jazakumullahu khayran. We will contact you on WhatsApp for
               assessment and next steps, in shaa Allah.
             </p>
+            <p className="text-gray-700 mt-2">
+              You can now log in to your dashboard with your email and password.
+            </p>
+            <a href="/login" className="inline-block mt-5 bg-yellow-400 text-purple-950 font-extrabold px-6 py-3 rounded-full">
+              Go to Login
+            </a>
           </div>
         ) : (
           <form onSubmit={submit} className="bg-white border-t-4 border-yellow-400 rounded-2xl shadow-lg p-6 md:p-8 grid gap-5 sm:grid-cols-2">
@@ -122,9 +145,13 @@ export default function RegisterPage() {
             </div>
             <div>
               <label className={label}>Email</label>
-              <input name="email" type="email" value={form.email} onChange={update} className={input} placeholder="you@email.com" />
+              <input name="email" type="email" value={form.email} onChange={update} className={input} required placeholder="you@email.com" />
             </div>
             <div>
+              <label className={label}>Create Password for Dashboard</label>
+              <input name="password" type="password" minLength={6} value={form.password} onChange={update} className={input} required placeholder="At least 6 characters" />
+            </div>
+            <div className="sm:col-span-2">
               <label className={label}>Location (City, Country)</label>
               <input name="location" value={form.location} onChange={update} className={input} required placeholder="Osogbo, Nigeria" />
             </div>
@@ -144,7 +171,7 @@ export default function RegisterPage() {
             </div>
             {status === "error" && (
               <p className="sm:col-span-2 bg-red-50 text-red-700 text-sm font-semibold rounded-xl px-4 py-3">
-                Could not save registration. Please try again or WhatsApp us directly.
+                {errorMsg}
               </p>
             )}
             <button type="submit" disabled={status === "saving"} className="sm:col-span-2 bg-yellow-400 text-purple-950 font-extrabold px-6 py-3.5 rounded-full hover:bg-yellow-300 transition disabled:opacity-60">
