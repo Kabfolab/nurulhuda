@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { supabase } from "@/lib/supabaseClient";
-
+import { createClient } from "@/lib/supabase/client";
+const supabase = createClient();
 const ADMIN_EMAIL = "academynoorulhudaa@gmail.com";
 
 export default function AdminPage() {
