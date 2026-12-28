@@ -80,7 +80,7 @@ export default function AdminPage() {
             value={form.meet_link_adults}
             onChange={e => setForm({ ...form, meet_link_adults: e.target.value })} />
           {message && <p className="text-sm font-medium">{message}</p>}
-          <button disabled={saving} className="bg-[#0b3d2e] text-white px-6 py-3 rounded-xl font-semibold disabled:opacity-50">
+          <button disabled={saving} className="bg-[#3B0764] text-[#FACC15] px-6 py-3 rounded-xl font-semibold disabled:opacity-50">
             {saving ? "Saving..." : "Save Settings"}
           </button>
         </form>
@@ -111,7 +111,7 @@ export default function AdminPage() {
                   </select>
                   {phone && (
                     <a target="_blank" href={`https://wa.me/${phone}`}
-                      className="bg-green-600 text-white px-4 py-2 rounded-lg font-semibold">
+                      className="bg-[#FACC15] text-[#3B0764] px-4 py-2 rounded-lg font-semibold">
                       WhatsApp Parent
                     </a>
                   )}
